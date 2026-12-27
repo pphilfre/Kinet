@@ -7,13 +7,17 @@
 <p align="center">A visual animation editor for Manim Community and ManimGX.</p>
 
 <p align="center">
-  <a href="https://github.com/pphilfre/Kinet/actions/workflows/build.yml"><strong>Windows builds</strong></a> ·
-  <a href="https://pphilfre.github.io/Kinet/">Docs</a> ·
+  <a href="https://github.com/pphilfre/Kinet/releases/download/v2.3.6/Kinet-2.3.6-Setup-x64.exe"><img src="./.github/readme/download.svg" width="286" alt="Download Kinet 2.3.6 for Windows x64"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/pphilfre/Kinet/releases/tag/v2.3.6">Release notes</a> ·
+  <a href="https://docs.trykinet.com/">Docs</a> ·
   <a href="./examples">Examples</a> ·
   <a href="https://github.com/pphilfre/Kinet/issues">Issues</a>
 </p>
 
-[![Kinet on a laptop showing the Fourier series example, equation editor and timeline](.github/readme/kinet.png)](https://pphilfre.github.io/Kinet/)
+[![Kinet on a laptop showing the Fourier series example, equation editor and timeline](.github/readme/kinet.png)](https://docs.trykinet.com/)
 
 Build a scene on the canvas or start with Python. Drag an object, change a formula, then open the source to see how the animation works.
 
@@ -26,6 +30,6 @@ Build a scene on the canvas or start with Python. Drag an object, change a formu
 
 ## Get started
 
-Download **Kinet-Windows-x64** from a [successful build](https://github.com/pphilfre/Kinet/actions/workflows/build.yml), unzip it and run the installer. Open **Fourier series** to explore the scene above.
+[Download Kinet 2.3.6 for Windows x64](https://github.com/pphilfre/Kinet/releases/download/v2.3.6/Kinet-2.3.6-Setup-x64.exe) and run the installer. Open **Fourier series** to explore the scene above.
 
-[First animation](https://pphilfre.github.io/Kinet/design/) · [Plugins](https://pphilfre.github.io/Kinet/plugins/) · [Build from source](https://pphilfre.github.io/Kinet/development/)
+[First animation](https://docs.trykinet.com/design/) · [Plugins](https://docs.trykinet.com/plugins/) · [Build from source](https://docs.trykinet.com/development/)

@@ -4,3 +4,14 @@ html { font-size: 17px; }
 #blume-content article.prose p { max-width: 70ch; }
 #blume-content article.prose p:has(img) { max-width: none; }
 @media(max-width: 760px) { html {font-size: 16px;} }
+.kinet-download { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-block: 1.5rem; }
+#blume-content .kinet-download a:first-child {
+  background: #08723e;
+  color: white;
+  font-weight: 600;
+  padding: .7rem 1rem;
+  border-radius: .5rem;
+  text-decoration: none;
+}
+#blume-content .kinet-download a:first-child:hover { background: #05592f; }
+.kinet-download a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
