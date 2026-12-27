@@ -1,0 +1,6 @@
+html { font-size: 17px; }
+#blume-content article.prose { max-width: 58rem; font-size: 1.06rem; line-height: 1.65; }
+#blume-content article.prose img { width: 100%; border-radius: 10px; border: 1px solid #82919155; }
+#blume-content article.prose p { max-width: 70ch; }
+#blume-content article.prose p:has(img) { max-width: none; }
+@media(max-width: 760px) { html {font-size: 16px;} }

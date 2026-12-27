@@ -1,16 +1,20 @@
 ---
-title: Export and storage
-description: Render video and protect your local projects.
+title: Export video
+description: Render one scene or combine several clips into an H.264 MP4.
 ---
 
-Code combines the file tree, scene navigation, Python editor and player. The status bar shows the selected scene and any translation errors. Use Ctrl+Space for completions and Ctrl+Enter to preview. Live runs again after typing pauses.
+![Export with resolution, frame rate, quality, preview and sequence controls](./export.png)
 
-**Run only trusted Python.** Review all project files before approving a render. Python runs with your Windows user's file and network permissions. It is not sandboxed. Cancel in Code to stop the active job. Closing the desktop app stops a running render.
+## Save a scene
 
-In Export, choose a scene, resolution and frame rate and select **Save clip**. Add saved clips to the sequence with the plus beside each clip. Reorder by dragging and play the sequence to review. Trim makes a separate clip. Set the sequence output resolution and frame rate, then select **Export sequence** and choose a destination for the H.264 MP4. Low-resolution inputs are upscaled if needed.
+1. Select **Export** and check the current scene and file name.
+2. Choose resolution, frame rate and quality. Try **480p** for a draft or **1080p** for a finished video.
+3. Choose **Save clip** to keep a render in the clip library.
 
-## Storage and backup
+## Assemble the video
 
-Open **Workspace folder** from Projects. Kinet creates `%LOCALAPPDATA%\studio.kinet.desktop` automatically. Projects holds one JSON file per project. Renders holds the source snapshots, logs, media and MP4 files. Render folders can grow large. Removing a render folder breaks references to that clip. WebView2 stores preferences, clip indexing and sequence order in its local profile.
+- Use **+** beside a clip to add it. Drag clips to reorder them.
+- **Trim** creates a separate clip. **Play sequence** previews the order.
+- Choose the final resolution and frame rate, then **Export sequence** and select a destination.
 
-Use **Save source ZIP** in the project menu for a portable backup of Python and embedded motion data. It excludes videos, clip metadata and sequence order. Save important MP4s separately. Back up the whole workspace with Kinet closed before resetting app data.
+For sharper output, render the original clips at the final resolution. Upscaling a draft cannot recover detail.
