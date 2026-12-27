@@ -139,7 +139,7 @@ export function Settings() {
               </button>
             ))}
             <div className="push" />
-            <small>Kinet 2.3.5</small>
+            <small>Kinet 2.3.6</small>
           </aside>
           <section>
             <h2>
@@ -262,7 +262,7 @@ export function Settings() {
               <>
                 <h3>Installed components</h3>
                 {Object.entries({
-                  Kinet: "2.3.5",
+                  Kinet: "2.3.6",
                   Python: "3.13.12 / 3.12.10",
                   ManimGX: "0.1.1",
                   Manim: "0.22.1",

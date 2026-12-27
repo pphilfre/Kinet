@@ -2077,8 +2077,8 @@ export function Motion({
             aria-pressed={animate}
             title={
               animate
-                ? "Hide paths and timeline, edit all poses"
-                : "Show paths and timeline, record at playhead"
+                ? "Hide motion paths, edit all poses"
+                : "Show motion paths, record at playhead"
             }
             onClick={() => mode(!animate)}
           >

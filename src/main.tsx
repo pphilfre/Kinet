@@ -214,6 +214,7 @@ function Studio({
     file.id,
     scene,
     engineFor(file.source),
+    stamp(file.path),
   ]);
   const [sprites, setSprites] = useState<{
     key: string;
@@ -284,9 +285,14 @@ function Studio({
   }, [file.id]);
   const spriteKey = controls
     ? JSON.stringify([
-        file.id,
-        scene,
-        engineFor(file.source),
+        spriteScope,
+        stamp(
+          JSON.stringify(
+            work.files
+              .filter((f) => f.id !== file.id)
+              .map((f) => [f.path, f.source]),
+          ),
+        ),
         file.source
           .replace(
             /\r?\n[ \t]*# Kinet overlay [^\n]*\n[\s\S]*?\n[ \t]*# End overlay drawing/g,

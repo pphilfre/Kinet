@@ -93,6 +93,21 @@ try {
   p.setDefaultTimeout(20000);
   await click("Design");
   await p.locator("[data-object] image").first().waitFor();
+  if (!chess) {
+    const first = '[data-object="nn.input_layers[0]"]';
+    await p.locator(first + " .objectHit").click();
+    const old = await p.locator(first + " image").getAttribute("href");
+    await p.locator(".pluginFields input").first().fill("6");
+    await p.waitForFunction(
+      ({ first, old }) => {
+        const next = document
+          .querySelector(first + " image")
+          ?.getAttribute("href");
+        return next && next !== old;
+      },
+      { first, old },
+    );
+  }
   const hit = chess
     ? p.locator(".objectHit").first()
     : p.locator('[data-object="nn.input_layers[1]"] .objectHit');
@@ -131,7 +146,29 @@ try {
   }
   if (chess) {
     await click("Add Circle");
-    await p.locator(".artboardTitle").waitFor();
+    assert.ok(
+      await p.locator(".artboardTitle").evaluate((el) => {
+        const label = document.createRange();
+        label.selectNodeContents(el.firstChild);
+        const title = label.getBoundingClientRect(),
+          select = el.querySelector("select").getBoundingClientRect();
+        return (
+          Math.abs(
+            (title.top + title.bottom - select.top - select.bottom) / 2,
+          ) < 2 &&
+          select.left >= title.right &&
+          select.right <= el.getBoundingClientRect().right + 1
+        );
+      }),
+    );
+    await click("Motion paths");
+    assert.equal(
+      await p
+        .getByRole("button", { name: "Motion paths", exact: true })
+        .getAttribute("aria-pressed"),
+      "false",
+    );
+    await click("Motion paths");
   }
   await click("Render");
   await p.locator(".timeline .tracks").waitFor();
