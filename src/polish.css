@@ -1,0 +1,833 @@
+main {
+  height: var(--viewHeight, 100dvh);
+}
+main .window {
+  align-self: stretch;
+  align-items: stretch;
+  padding: 0;
+}
+main .window button {
+  height: 100%;
+  width: 46px;
+  border-radius: 0;
+}
+main .window button:last-child:hover {
+  color: white;
+  background: #ce3242;
+}
+main .blue.armed,
+main .right .settings button.primary[aria-label="Run Python?"] {
+  background: #b46820;
+  border-color: #da9747;
+}
+main header .blue {
+  min-width: 116px;
+}
+dialog.preferences {
+  color: var(--text, #eef1f8);
+  width: min(690px, 94vw);
+  height: min(474px, calc(var(--viewHeight, 100dvh) - 40px));
+  max-height: none;
+  padding: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 22px 90px #0007;
+  border: 1px solid var(--border);
+}
+dialog.preferences::backdrop {
+  background: #070a1090;
+  backdrop-filter: none;
+}
+.prefGrid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 186px minmax(0, 1fr);
+  background: var(--panel);
+}
+.prefGrid aside {
+  padding: 23px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-right: 1px solid var(--border);
+  background: var(--base);
+}
+.prefGrid aside small {
+  padding-left: 12px;
+}
+.prefGrid h2 {
+  min-height: 32px;
+  font-size: 19px;
+  font-weight: 610;
+  letter-spacing: -0.5px;
+  margin: 0 0 17px;
+}
+.prefGrid aside h2 {
+  margin-left: 12px;
+}
+.prefGrid aside button {
+  justify-content: start;
+  padding: 10px 12px;
+  gap: 11px;
+  font-size: 13px;
+  font-weight: 470;
+}
+.prefGrid aside button[aria-pressed="true"] {
+  color: #e1edff;
+  background: #284675;
+}
+.prefGrid section {
+  min-height: 0;
+  overflow: auto;
+  padding: 23px 28px;
+}
+.prefGrid section h2 {
+  display: flex;
+  justify-content: space-between;
+}
+.prefGrid section h3 {
+  font-weight: 560;
+  color: var(--muted);
+  border: 0;
+  padding: 0;
+  margin: 17px 0 7px;
+}
+.prefGrid label {
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+  gap: 20px;
+  font-size: 13px;
+}
+.prefGrid label input[role="switch"] {
+  appearance: none;
+  cursor: pointer;
+  width: 32px;
+  height: 19px;
+  background: #555e6b;
+  border: 0;
+  border-radius: 12px;
+  padding: 3px;
+}
+.prefGrid label input[role="switch"]:after {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 100%;
+  background: white;
+  transition: transform 0.15s;
+}
+.prefGrid label input:checked {
+  background: var(--blue);
+}
+.prefGrid label input:checked:after {
+  transform: translateX(13px);
+}
+.prefGrid label select {
+  width: 112px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  height: 31px;
+  border-radius: 5px;
+  padding: 0 8px;
+}
+.prefGrid section .blue {
+  margin-top: 17px;
+}
+.themes {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.themes button {
+  display: block;
+  flex: 1;
+  padding: 6px 6px 0;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  border-radius: 8px;
+}
+.themes button[aria-pressed="true"] {
+  border-color: #4b93ff;
+  box-shadow: 0 0 0 1px #4b93ff;
+}
+.themes button > div {
+  height: 86px;
+  display: grid;
+  grid-template-columns: 22% 1fr 25%;
+  gap: 4px;
+  padding: 14px 4px 4px;
+  border-radius: 4px;
+  background: #101218;
+}
+.themes i {
+  background: #2a303a;
+  border-radius: 2px;
+}
+.themes i:nth-child(2) {
+  background: radial-gradient(circle, #5486fa 0 19%, transparent 20%), #090b0e;
+}
+.themes .light > div {
+  background: #e5eaf2;
+}
+.themes .light i:first-child,
+.themes .light i:last-child {
+  background: white;
+}
+.themes span {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 6px;
+}
+.themes span svg {
+  color: #538bff;
+}
+.groupRow {
+  display: flex;
+  align-items: center;
+  border-radius: 5px;
+  color: var(--text, #d7e1f5);
+}
+.groupRow button {
+  padding: 6px;
+  justify-content: start;
+}
+.groupRow button:last-child {
+  flex: 1;
+}
+.motion .stackTitle button {
+  padding: 3px;
+}
+.motion .stackTitle button svg {
+  width: 14px;
+}
+.motion .scenes > small {
+  display: block;
+  color: var(--muted);
+  padding: 6px 9px;
+  line-height: 1.4;
+}
+.motion .track button[data-frame] {
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  height: 9px;
+  width: 9px;
+  margin: 0;
+  border: 0;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transform-origin: center;
+}
+.motion .track .spanbar {
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  bottom: auto;
+}
+.motion .keyJump button svg,
+.motion .keyTools button svg {
+  display: block;
+  margin: auto;
+}
+.motion .sourcePane {
+  background: var(--base);
+  color: var(--text, #e3e8f3);
+  border-right: 1px solid var(--border);
+}
+.motion .sourcePane section {
+  background: var(--panel);
+  padding: 12px;
+  max-height: 33vh;
+}
+.motion .sourcePane section strong,
+.motion .sourcePane .codeTitle {
+  height: 30px;
+  font-size: 12px;
+  color: inherit;
+}
+.motion .sourcePane section > div:not(.dockApply) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.motion .sourcePane section button {
+  background: var(--raised);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  justify-content: start;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 5px;
+}
+.motion .sourcePane section button:hover {
+  background: #325487;
+  color: #fff;
+}
+.motion .sourcePane section .dockApply button {
+  color: #fff;
+  background: #356dd4;
+  min-width: 56px;
+  justify-content: center;
+}
+.motion .sourcePane textarea,
+.motion .sourcePane pre,
+.motion .sourcePane pre span {
+  font:
+    12px/1.65 "JetBrains Mono Variable",
+    monospace !important;
+  background: var(--base);
+}
+.motion .sourcePane textarea {
+  border-color: var(--border);
+  border-radius: 5px;
+  padding: 7px;
+}
+.motion .sourcePane .codeTitle {
+  background: var(--panel);
+  height: 38px;
+  border-block: 1px solid var(--border);
+}
+.motion .sourcePane pre .definition {
+  color: #99b8ff;
+}
+.motion .sourcePane pre .comment {
+  color: #88a3ac;
+}
+.motion .sourcePane pre i {
+  color: #8490a2;
+}
+.motion .sourcePane pre {
+  overflow: auto;
+  max-height: none;
+  color: inherit;
+}
+.motion .inspector label select {
+  max-width: 138px;
+}
+.motion .inspector,
+.motion .stack {
+  scrollbar-width: thin;
+}
+.motion .inspector label {
+  gap: 6px;
+}
+.motion .stagebar {
+  pointer-events: none;
+}
+.motion .stagebar button {
+  pointer-events: auto;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --muted: #546176;
+  --border: #d8dee7;
+  --accent: #2464cc;
+}
+html[data-theme="light"] :is(main, dialog, .popup) {
+  color-scheme: light;
+  --base: #f4f6fa;
+  --bg: #f5f7fb;
+  --panel: #fff;
+  --raised: #eef2f8;
+  --text: #182235;
+  --muted: #5c687a;
+  --border: #d6dce7;
+  --ink: #36445a;
+  --accent: #2464cc;
+  color: var(--text);
+  background: var(--base);
+  border-color: var(--border);
+  scrollbar-color: #b4bfce transparent;
+}
+html[data-theme="light"]
+  :is(
+    header,
+    .libraryPage aside,
+    .feature,
+    .cards section,
+    .editor,
+    .left,
+    .right,
+    .toolstrip,
+    .panelHead,
+    .tabs,
+    .tab,
+    .statusbar,
+    .right .settings,
+    .motion .stack,
+    .motion .tools,
+    .motion .inspector,
+    .motion .timeline,
+    .motion .transport,
+    .motion .keyTools,
+    .motion .keyWindow,
+    .tracks,
+    .tracks > div,
+    .tracks > div > button,
+    .tracks > div > span,
+    .exportShelf,
+    footer,
+    .menu,
+    .shapeMenu,
+    .panelSwitch,
+    .stagebar button,
+    .output,
+    .dialog,
+    .sourcePane section,
+    .codeTitle,
+    .library,
+    .prompt,
+    .composer,
+    .trim,
+    .renderOverlay section
+  ) {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--border);
+}
+html[data-theme="light"]
+  :is(
+    .libraryPage,
+    .filter,
+    .bar label,
+    .bar .switch,
+    .bar .import,
+    .bar select option,
+    .feature .more,
+    header nav,
+    .editMode,
+    .motion .alignTools button,
+    .motion .sourcePane section button,
+    .motion .mathFields button,
+    .motion .components,
+    .motion .stack .mathDrop,
+    .motion .stack .layerRow:hover,
+    .right .settings .seg,
+    .right .saveclip,
+    .tab.selected,
+    .output pre,
+    .shot,
+    .strip,
+    .settings .line select,
+    .ruler,
+    .cm-search,
+    .stepList button,
+    .motion .stagebar button
+  ) {
+  background: var(--raised);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-theme="light"]
+  :is(main, dialog, .popup)
+  :is(
+    button,
+    a,
+    h2,
+    h3,
+    h4,
+    .save,
+    .localStatus,
+    .recent,
+    .scenes button,
+    .project button,
+    .folder,
+    .file button,
+    .tab button,
+    .toolstrip button,
+    .settings label,
+    .settingLabel,
+    .libraryPage p,
+    .card small,
+    .sceneFiles button,
+    .motion .stack label,
+    .motion .inspector label,
+    .kinField,
+    .motion .kinAction,
+    .sourcePane .dockApply,
+    .sourcePane textarea,
+    .groupRow,
+    small,
+    kbd,
+    .output span,
+    .tracks button,
+    .preferences p,
+    .prompt p,
+    .dialog p,
+    .switch button,
+    .library p,
+    .renderOverlay section strong
+  ) {
+  color: var(--text);
+}
+html[data-theme="light"]
+  :is(
+    .libraryPage aside h4,
+    small,
+    .card small,
+    .libraryPage p,
+    .motion small,
+    .preferences p,
+    .prompt p,
+    .save,
+    .output span,
+    .localStatus
+  ) {
+  color: var(--muted);
+}
+html[data-theme="light"] :is(main, dialog, .popup) button:enabled:hover {
+  color: #194ea5;
+  background: #dce9ff;
+}
+html[data-theme="light"]
+  :is(main, dialog)
+  :is(
+    button.blue,
+    header nav button[aria-pressed="true"],
+    button.accept,
+    .primary,
+    .prefGrid aside button[aria-pressed="true"],
+    .editMode button[aria-pressed="true"],
+    .assembly footer > .line > button:last-child,
+    .libraryPage aside button[aria-pressed="true"]
+  ) {
+  color: white;
+  background: #316ddc;
+  border-color: #3064be;
+}
+html[data-theme="light"]
+  :is(
+    .switch button[aria-pressed="true"],
+    .motion .tools button.isCurrent,
+    .motion .stack .chosen,
+    .motion .scenes button[aria-pressed="true"],
+    .file.selected,
+    .sceneFiles button[aria-pressed="true"],
+    .settings .seg button.chosen,
+    .motion .tracks > div.chosen > button
+  ) {
+  background: #d7e7ff;
+  color: #154692;
+  border-color: #93b7ed;
+}
+html[data-theme="light"]
+  :is(
+    input:not([type="range"], [type="color"], [type="checkbox"]),
+    select,
+    textarea,
+    .preferences select,
+    .motion .inspector input:not([type="color"], [type="checkbox"]),
+    .motion .inspector select,
+    .motion .kinField > div,
+    .bar label input,
+    .bar label select
+  ) {
+  background: #f3f6fb;
+  color: #1b273b;
+  border-color: #ccd6e4;
+}
+html[data-theme="light"] :is(.motion .stage, .motion .stage.dotted) {
+  background-color: #e3e8f0;
+}
+html[data-theme="light"] .motion .stage.dotted {
+  background-image: radial-gradient(#bfcbdb 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+html[data-theme="light"] .window button:last-child:hover {
+  background: #c52639;
+  color: white;
+}
+html[data-theme="light"] :is(.track, .ruler) {
+  background-image: linear-gradient(to right, #4966a01c 1px, transparent 1px);
+}
+html[data-theme="light"] .motion .tracks > div {
+  border-bottom: 1px solid var(--border);
+}
+html[data-theme="light"] .sourcePane pre .comment {
+  color: #496a68;
+}
+html[data-theme="light"] .sourcePane pre .definition {
+  color: #204eab;
+}
+html[data-theme="light"]
+  .editor
+  :is(.code, .cm-editor, .cm-scroller, .cm-gutters) {
+  background: #fbfcff !important;
+  color: #1d2b46 !important;
+  caret-color: #22447c;
+}
+html[data-theme="light"] .cm-editor {--syntax-keyword:#7a32a3;--syntax-string:#097854;--syntax-number:#a0490d;--syntax-type:#1058a8;}
+html[data-theme="light"] .cm-editor :is(.cm-activeLine, .cm-activeLineGutter) {
+  background: #eaf1ff;
+}
+html[data-theme="light"] .cm-editor .cm-cursor {
+  border-color: #1f3359;
+}
+html[data-theme="light"] .watch :is(span, button, small, em, .placeholder) {
+  color: #e9f1ff;
+}
+html[data-theme="light"] :is(.shot, .strip, .drop) {
+  color: #25395a;
+}
+html[data-theme="light"] :is(.popup button, .prompt button) {
+  color: #182235;
+}
+html[data-theme="light"] .popup button:hover {
+  color: #174582;
+  background: #dae8ff;
+}
+
+html[data-theme="light"]
+  main
+  :is(
+    .motion strong,
+    .motion .stack .mathDrop span,
+    .motion .scenes strong,
+    .motion .inspector small,
+    .motion output,
+    .motion .stackTitle,
+    .motion .sourcePane strong,
+    .motion .sourcePane section svg,
+    .motion .stagebar small,
+    .motion .scenes small,
+    .motion .kinField span,
+    .settings .settingLabel,
+    .editor .statusbar,
+    .exportShelf p,
+    .motion .stack .mathDrop,
+    .prefGrid label,
+    .prefGrid label small,
+    .bar .import
+  ) {
+  color: #374761;
+}
+html[data-theme="light"]
+  main
+  :is(
+    .motion .inspector > button,
+    .editor .toolstrip button.insertMenu,
+    .motion .mathFields button,
+    .motion .inspector .kinAction,
+    .motion .stack .kinAction
+  ) {
+  background: #e8effa;
+  color: #214c93;
+}
+html[data-theme="light"] main .watch :is(button, small, em, span) {
+  color: #eaf1ff;
+}
+html[data-theme="light"] main .watch select {
+  background: #243041;
+  color: white;
+}
+html[data-theme="light"] main .watch .placeholder button {
+  color: #fff;
+  background: #2f5d99;
+}
+html[data-theme="light"] main .motion .sourcePane section .dockApply button {
+  color: white;
+}
+.motion .sourcePane section {
+  max-height: min(300px, 42vh);
+}
+.motion .sourcePane section > div:not(.dockApply) {
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+}
+.motion .sourcePane textarea {
+  min-height: 40px;
+  max-height: 100px;
+}
+.motion.withCode .stage {
+  padding-top: 93px;
+}
+.motion .groupRow button:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="light"] main .window button:last-child:hover {
+  background: #cf3243;
+  color: white;
+}
+html[data-theme="light"] main .blue.armed {
+  background: #975312;
+  border-color: #975312;
+}
+html[data-theme="light"] main .motion .timingHint {
+  color: #40516b;
+}
+
+html[data-theme="light"] main .motion .sourcePane .codeTitle {
+  color: #16233b;
+}
+html[data-theme="light"] main .motion .track button[data-frame] {
+  outline-color: #526b8d;
+}
+
+.motion .stage > .canvasMovie,
+.motion .stage > svg {
+  grid-area: 1/1;
+  width: min(100cqw, 177.777cqh);
+  height: auto;
+  aspect-ratio: 16/9;
+  max-height: none;
+  pointer-events: auto;
+}
+.motion .stage > .canvasMovie {
+  pointer-events: none;
+  object-fit: fill;
+}
+.motion .stage > svg {
+  position: relative;
+}
+.motion .stage > svg.rendered [data-layer] {
+  opacity: 0;
+}
+.motion .stagebar button {
+  pointer-events: auto;
+}
+.motion .stagebar small {
+  padding: 5px 9px;
+  background: var(--panel);
+  color: var(--text, #dae3f4);
+}
+html[data-theme="light"]
+  main
+  :is(
+    .motion .inspector,
+    .left,
+    .editor,
+    .motion .timeline,
+    .motion .stack,
+    .sourcePane,
+    .right .settings,
+    footer,
+    .prefGrid,
+    .exportShelf
+  )
+  svg.lucide:not([color]) {
+  color: currentColor;
+  stroke: currentColor;
+}
+html[data-theme="light"]
+  main
+  :is(
+    .motion .inspector,
+    .motion .stack,
+    .motion .timeline,
+    .right .settings,
+    footer,
+    .exportShelf
+  )
+  :is(
+    section,
+    .line,
+    .strip,
+    .drop,
+    .shot,
+    .asset,
+    .kinField,
+    .kinField > div,
+    .mathFields,
+    .stepList,
+    .artboardTitle,
+    .alignTools,
+    .transformFields,
+    .outputFormat,
+    .stackTitle,
+    .scenes,
+    .seg,
+    .controls,
+    .keyTools,
+    .keyActions,
+    .layerRow
+  ) {
+  border-color: #cbd5e3;
+  box-shadow: none;
+}
+html[data-theme="light"]
+  main
+  :is(
+    .motion .inspector input[type="color"],
+    .motion .inspector input[type="color"]:hover
+  ) {
+  background: #fff;
+  border: 1px solid #c7d1de;
+  box-shadow: none;
+  padding: 3px;
+}
+html[data-theme="light"]
+  main
+  input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+html[data-theme="light"] main input[type="color"]::-webkit-color-swatch {
+  border: 1px solid #bcc8d9;
+  border-radius: 3px;
+}
+html[data-theme="light"] main footer,
+html[data-theme="light"] main footer > .line,
+html[data-theme="light"] main footer .strip,
+html[data-theme="light"] main footer .shot > div,
+html[data-theme="light"] main footer .drop {
+  background: #f3f6fb;
+  color: #253851;
+  border-color: #ccd6e3;
+  box-shadow: none;
+}
+html[data-theme="light"] main footer .shot {
+  background: white;
+  border: 1px solid #c5d0df;
+  outline: none;
+}
+html[data-theme="light"] main footer .shot .duration {
+  color: white;
+  background: #172336cc;
+}
+html[data-theme="light"]
+  main
+  :is(
+    .motion .tools button,
+    .panelHead button,
+    .motion .transport button,
+    .motion .stack button,
+    .motion .stagebar button,
+    .motion .inspector .objectTitle button,
+    .tabs button,
+    .toolstrip button,
+    footer button
+  )
+  svg.lucide:not([color]) {
+  color: #314668;
+}
+html[data-theme="light"]
+  main
+  :is(
+    .blue,
+    .primary,
+    button[aria-pressed="true"],
+    footer > .line > button:last-child
+  )
+  svg.lucide {
+  color: inherit !important;
+}
+html[data-theme="light"] main .motion .inspector > strong {
+  border-color: #cbd5e3;
+}
+
+main .motion .sourcePane textarea.sceneSource {
+  height: 100%;
+  min-height: 0;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 12px;
+  tab-size: 4;
+  color: inherit;
+}
+.motion .sourcePane .codeTitle strong {
+  overflow: hidden;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

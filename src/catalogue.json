@@ -1,0 +1,116 @@
+[
+  {
+    "name": "manim-voiceover",
+    "version": "0.4.0",
+    "author": null,
+    "summary": "Manim plugin for all things voiceover"
+  },
+  {
+    "name": "manim-slides",
+    "version": "5.7.1",
+    "author": null,
+    "summary": "Tool for live presentations using manim"
+  },
+  {
+    "name": "manim-dsa",
+    "version": "0.4.0",
+    "author": null,
+    "summary": "A Manim plugin to animate common data structures."
+  },
+  {
+    "name": "manim-chemistry",
+    "version": "0.5.1",
+    "author": null,
+    "summary": "Manim Chemistry is a plugin for Manim which aims to make easier the animation of molecules and other chemistry-related objects such as orbitals, bohr diagrams and more."
+  },
+  {
+    "name": "manim-physics",
+    "version": "0.4.0",
+    "author": "Matheart",
+    "summary": "Support physics simulation"
+  },
+  {
+    "name": "manim-svg-animations",
+    "version": "0.3.13",
+    "author": "MathLike",
+    "summary": ""
+  },
+  {
+    "name": "manim-Astronomy",
+    "version": "0.0.5",
+    "author": "Hassam ul Haq",
+    "summary": "A Manim extension for creating astronomical visualizations"
+  },
+  {
+    "name": "manim-ml",
+    "version": "0.0.24",
+    "author": "Alec Helbling",
+    "summary": "Machine Learning Animations in python using Manim."
+  },
+  {
+    "name": "manim-editor",
+    "version": "0.3.8",
+    "author": "christopher-besch",
+    "summary": "Editor and Presenter for Manim Generated Content."
+  },
+  {
+    "name": "manim-circuit",
+    "version": "0.0.3",
+    "author": "Mr-FuzzyPenguin",
+    "summary": "A manim-plugin that adds custom circuit VMobject(s)"
+  },
+  {
+    "name": "manim-fonts",
+    "version": "0.5.0",
+    "author": "Naveen M K",
+    "summary": "Use Fonts from Internet With Manim."
+  },
+  {
+    "name": "manim-data-structures",
+    "version": "0.1.7",
+    "author": "Hammad Nasir",
+    "summary": "A Manim implementation for data structures"
+  },
+  {
+    "name": "manim-automata",
+    "version": "0.2.14",
+    "author": "Sean Nelson",
+    "summary": "A Manim implementation of automata"
+  },
+  {
+    "name": "manim-gearbox",
+    "version": "0.2.4",
+    "author": "GarryBGoode",
+    "summary": "This is an extension of Manim that helps drawing nice looking gears."
+  },
+  {
+    "name": "chanim",
+    "version": "1.3",
+    "author": "kilacoda"
+  },
+  {
+    "name": "manim-CAD_Drawing_Utils",
+    "version": "0.0.5",
+    "author": "GarryBGoode"
+  },
+  {
+    "name": "manim-algorithm",
+    "version": "0.0.4",
+    "author": "sinianluoye"
+  },
+  {
+    "name": "manim-beamer",
+    "version": "0.0.2",
+    "author": null
+  },
+  {
+    "name": "manim-chessrender",
+    "version": "0.1.2",
+    "author": "codevardhan"
+  },
+  {
+    "name": "manim-code-blocks-redux",
+    "version": "1.0.14",
+    "author": "chand1012"
+  }
+]

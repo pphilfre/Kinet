@@ -1,0 +1,296 @@
+html body .libraryPage .bar :is(label, .switch) {
+  height: 34px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  background: var(--panel, #22262c) !important;
+  border: 1px solid var(--border, #393f48);
+  border-radius: 7px;
+  margin-block: 0;
+}
+html body .libraryPage .bar label :is(input, select) {
+  background: transparent !important;
+  height: 30px;
+  box-shadow: none;
+  border: none;
+  padding-block: 0;
+}
+html body .libraryPage .filters {
+  align-items: center;
+}
+html body .libraryPage .filters .switch button {
+  height: 28px;
+  min-height: 0;
+  padding-block: 0;
+  margin: 0;
+}
+html body .libraryPage .filters .switch {
+  padding: 2px;
+}
+dialog.tourWindow {
+  width: min(490px, 94vw);
+  border-radius: 16px;
+  padding: 24px;
+}
+.tourDemo {
+  padding: 14px 24px;
+  background: #10191f;
+  border-radius: 10px;
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  align-items: center;
+}
+.tourDemo svg,
+.tourDemo code {
+  width: 100%;
+  height: 115px;
+  color: #adebd0;
+  display: grid;
+  align-items: center;
+  white-space: pre-wrap;
+}
+.tourDemo input {
+  width: 100%;
+  height: 18px;
+}
+.tourWindow p {
+  min-height: 44px;
+}
+main .motion .comparison {
+  width: min(900px, 94vw);
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 22px 80px #0005;
+}
+.comparison::backdrop {
+  background: #050a148c;
+}
+.comparison > button {
+  float: right;
+}
+.comparison > strong {
+  font-size: 17px;
+  display: block;
+  margin-bottom: 15px;
+}
+.comparison figure svg {
+  max-height: 57vh;
+  border-radius: 6px;
+}
+.comparison figcaption {
+  padding: 8px 0;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+main .motion .browserTitle {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: 34px;
+  align-items: center;
+  padding: 0 4px 4px;
+  display: flex;
+  flex-flow: row nowrap;
+}
+main .motion .browserTitle .assetImport {
+  margin: 0;
+  padding: 3px 5px;
+  height: 25px;
+  width: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+main .motion .stepList {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+}
+main .motion .stepList button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  min-height: 40px;
+  height: auto;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+main .motion .stepList button[aria-current] {
+  border-color: #31ae75;
+  background: #24a26519;
+}
+.stepMath,
+.stepList button > span,
+.formula {
+  display: block;
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+main .motion .functionField {
+  display: grid;
+  gap: 6px;
+  margin-block: 10px;
+  min-width: 0;
+}
+main .motion .functionField > button {
+  display: flex;
+  justify-content: start;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+main .motion .functionField input {
+  width: 100%;
+}
+.mathPad {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+}
+main .motion .mathPad button {
+  font-size: 11px;
+  padding: 0;
+  min-width: 0;
+  justify-content: center;
+  height: 31px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+}
+main .motion .mathPad button:hover,
+.mathPad button:last-child {
+  color: #16ac67;
+}
+main .motion .artboardTitle select {
+  width: auto;
+  font: inherit;
+  font-size: 12px;
+  max-width: 150px;
+}
+main .motion .sourcePane .sceneSource {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+html[data-theme="light"] main .sourcePane .cm-editor {
+  --syntax-keyword: #7522a2;
+  --syntax-string: #0e7554;
+  --syntax-number: #a94e15;
+}
+html[data-theme="light"]
+  main
+  .sourcePane
+  :is(.cm-editor, .cm-gutters, .cm-scroller) {
+  background: #fbfcff !important;
+  color: #20304b !important;
+}
+html body main .cm-editor .cm-selectionLayer .cm-selectionBackground {
+  background: #567ffe70 !important;
+}
+html body main .cm-editor .cm-content,
+html body main .cm-editor .cm-line {
+  background-color: transparent !important;
+}
+html body main .cm-editor ::selection {
+  background: #498dff66 !important;
+}
+.pluginWindow .downloadLog {
+  min-height: 0;
+  max-height: 28vh;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  padding: 9px 16px;
+}
+.downloadLog summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.downloadLog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.formula .katex-display {
+  margin: 4px 0;
+}
+.formula .katex-display > .katex {
+  text-align: left;
+}
+.stepMath .formula {
+  font-size: 12px;
+}
+main .motion .stepList button .stepMath {
+  overflow-x: auto;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+main .motion .stack .stepMath {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+main .motion .stack .stepMath > .formula {
+  min-width: 0;
+}
+
+main .motion .inspector .pluginFields {
+  padding: 0;
+  overflow: visible;
+  flex: none;
+}
+main .motion .inspector .pluginFields label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(75px, 44%);
+  margin: 4px 0;
+}
+main .motion .inspector .pluginFields input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+main .motion .inspector .pluginFields details {
+  padding: 2px 0 6px;
+}
+main .motion .inspector .pluginFields summary {
+  text-transform: capitalize;
+}
+main .motion .stage [data-object] .objectHit {
+  cursor: move;
+}
+
+main .motion .inspector .artboardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+}
+main .motion .inspector .artboardTitle select {
+  flex: 0 1 145px;
+  min-width: 0;
+  margin: 0;
+}
+main .motion .inspector .editMode {
+  display: flex;
+  width: fit-content;
+  padding: 0;
+}
+main .motion .inspector .editMode button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}

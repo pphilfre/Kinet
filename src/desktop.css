@@ -1,0 +1,796 @@
+main {
+  --bg: #181b20;
+  --base: #15171b;
+  --panel: #1b1e23;
+  --raised: #22262c;
+  --border: #32363d;
+  --muted: #a4acba;
+  --accent: #83b1ff;
+  --blue: #407bf5;
+  color: #f1f4fa;
+}
+main header {
+  background: #191c20;
+  height: 52px;
+  padding: 0 0 0 21px;
+  gap: 9px;
+  user-select: none;
+}
+main header > .push {
+  align-self: stretch;
+}
+main header .logo {
+  display: flex;
+  font-size: 21px;
+  color: white;
+  font-weight: 680;
+  letter-spacing: -0.8px;
+  margin-right: 10px;
+}
+main .logo path:first-child {
+  fill: #4c94ff;
+}
+main .logo path + path {
+  fill: #2462cd;
+}
+.window,
+.localStatus,
+.bar,
+.split,
+.switch,
+.feature,
+.libraryPage p,
+.card small,
+.card strong,
+.editMode,
+.objectTitle,
+.scenes strong {
+  display: flex;
+  align-items: center;
+}
+.window {
+  border-left: 1px solid var(--border);
+  padding-left: 5px;
+}
+.window button {
+  width: 42px;
+  height: 32px;
+  border-radius: 3px;
+}
+.window button:last-child:hover {
+  background: #c02b36;
+}
+.window svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.localStatus {
+  gap: 8px;
+  font-size: 12px;
+  color: #c2c9d2;
+}
+.localStatus svg,
+header .save svg {
+  color: #77d6ab;
+}
+header .save {
+  border: 0;
+  padding: 0 5px;
+}
+main header nav {
+  border-radius: 7px;
+  padding: 2px;
+  gap: 1px;
+  background: #111418;
+  border: 1px solid #30353c;
+}
+main header nav button {
+  padding: 7px 20px;
+  color: #d3d7dd;
+  font-size: 13px;
+  border-radius: 5px;
+}
+main button.blue,
+main header nav button[aria-pressed="true"],
+.assembly footer > .line > button:last-child {
+  background: linear-gradient(#4687ff, #356fe4);
+  border: 1px solid #6296ff;
+  color: white;
+  box-shadow:
+    0 1px 2px #0002,
+    inset 0 1px #ffffff10;
+}
+main header nav button[aria-pressed="true"] {
+  padding: 6px 19px;
+}
+main button.blue {
+  padding: 8px 17px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+main button.blue:hover {
+  filter: brightness(1.11);
+}
+header .project {
+  border-left: 1px solid #39404a;
+  padding-left: 12px;
+}
+header .project > button {
+  max-width: 19vw;
+  gap: 9px;
+}
+header .project > button:before {
+  content: "";
+  background: #a9b2c1;
+  clip-path: polygon(
+    0 12%,
+    36% 12%,
+    49% 27%,
+    100% 27%,
+    100% 92%,
+    0 92%,
+    0 12%,
+    8% 22%,
+    8% 83%,
+    92% 83%,
+    92% 36%,
+    46% 36%,
+    33% 22%,
+    8% 22%
+  );
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.preferences p {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #bec7d6;
+  margin: 8px 0;
+}
+.libraryPage {
+  display: grid;
+  grid-template-columns: clamp(178px, 14vw, 226px) 1fr;
+  min-height: 0;
+  flex: 1;
+  background: #14171b;
+}
+.libraryPage aside {
+  background: #1a1d22;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 13px 14px;
+  gap: 4px;
+  overflow: auto;
+}
+.libraryPage aside > button {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 11px 14px;
+  gap: 13px;
+  font-weight: 480;
+  color: #d9dee7;
+  font-size: 14px;
+}
+.libraryPage aside button[aria-pressed="true"] {
+  background: #354f86;
+  color: white;
+}
+.libraryPage aside hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 20px 5px 16px;
+}
+.libraryPage aside h4 {
+  margin: 0 10px 7px;
+  color: #bcc2ce;
+  font-size: 12px;
+}
+.libraryPage aside button.recent {
+  padding: 6px;
+  gap: 10px;
+  font-size: 12px;
+}
+.recent .cover {
+  width: 61px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid #323844;
+  flex: none;
+}
+.recent span,
+.card strong,
+.feature h3,
+.scenes span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent small {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.libraryPage article {
+  overflow: auto;
+  padding: clamp(21px, 3vh, 38px) clamp(25px, 2.6vw, 56px) 40px;
+}
+.shelf {
+  max-width: 1650px;
+  margin: auto;
+}
+.libraryPage h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.85px;
+  font-weight: 660;
+  margin: 0 0 16px;
+}
+.libraryPage h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.45px;
+  font-weight: 610;
+  margin: 23px 0 10px;
+}
+.bar {
+  gap: 12px;
+}
+.split button.blue:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.split button.blue:last-child {
+  border-radius: 0 6px 6px 0;
+  padding-inline: 8px;
+  border-left-color: #ffffff38;
+}
+.import,
+.libraryPage .bar label,
+.feature .more,
+.switch {
+  border: 1px solid #393f48;
+  border-radius: 6px;
+  background: #22262c;
+}
+.libraryPage .bar label {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  color: #a8b1be;
+  background: #111418;
+}
+.libraryPage .bar label:focus-within {
+  border-color: #609cff;
+}
+.libraryPage .bar input,
+.libraryPage .bar select {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  width: clamp(170px, 18vw, 315px);
+  height: 34px;
+  outline: none;
+  color: #e9edf3;
+}
+.libraryPage .bar select {
+  width: 106px;
+  height: 30px;
+  font-size: 12px;
+}
+.libraryPage .bar option {
+  background: #1c2027;
+}
+.import {
+  height: 36px;
+  padding: 0 16px;
+}
+.feature,
+.cards section {
+  background: #202429;
+  border: 1px solid #333941;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.feature {
+  gap: clamp(12px, 1.7vw, 32px);
+  padding: 8px 18px 8px 8px;
+}
+.feature .artButton {
+  padding: 0;
+  flex: none;
+  width: 32%;
+  overflow: hidden;
+  height: clamp(105px, 14vh, 176px);
+}
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 40% 64%, #11182a, #0b0f19 86%);
+}
+.generic {
+  display: grid;
+  place-items: center;
+  color: #85aaff;
+  background:
+    radial-gradient(#314057 1px, transparent 1px) 0 0/13px 13px,
+    #111828;
+}
+.generic svg.lucide {
+  width: 31%;
+  height: 31%;
+}
+.feature > div {
+  flex: 1;
+  min-width: 0;
+}
+.feature h3 {
+  display: block;
+  font-size: clamp(18px, 1.5vw, 25px);
+  font-weight: 620;
+  letter-spacing: -0.6px;
+}
+.libraryPage p {
+  gap: 8px;
+  color: #c4cad3;
+  margin: 11px 0 0;
+  font-size: 12px;
+}
+.libraryPage i {
+  display: inline-block;
+  height: 13px;
+  width: 1px;
+  background: #474c56;
+  margin: 0 7px;
+}
+.feature button.blue {
+  padding-inline: 22px;
+}
+.feature .more {
+  margin-left: -7px;
+}
+.filters {
+  margin: 22px 0 12px;
+  gap: 12px;
+}
+.filters h2 {
+  margin: 0 6px 0 0;
+}
+.switch {
+  background: #12151a;
+  padding: 1px;
+  gap: 1px;
+}
+.switch button {
+  font-size: 12px;
+  border: 1px solid transparent;
+  padding: 5px 13px;
+  gap: 7px;
+  border-radius: 4px;
+  color: #c4cbd5;
+}
+.switch:last-child button {
+  padding-inline: 10px;
+}
+.switch button[aria-pressed="true"] {
+  background: #253653;
+  color: #dfedff;
+  border-color: #4d75b9;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cards section {
+  position: relative;
+  transition: border-color 0.14s;
+}
+.cards section:hover,
+.feature:has(.artButton:hover) {
+  border-color: #598ee0;
+}
+.cards .card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+  text-align: left;
+}
+.card .cover {
+  height: clamp(103px, min(10.1vw, 15vh), 203px);
+}
+.card span {
+  padding: 10px 44px 10px 14px;
+  min-width: 0;
+}
+.card strong {
+  font-weight: 580;
+  display: block;
+  letter-spacing: -0.2px;
+  font-size: 14px;
+}
+.card strong svg {
+  vertical-align: middle;
+  margin-right: 6px;
+  color: #ffc86e;
+}
+.card small {
+  gap: 7px;
+  color: #b3bbc8;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 440;
+}
+.card small svg.lucide {
+  width: 13px;
+  height: 13px;
+}
+.cards .more {
+  position: absolute;
+  right: 9px;
+  bottom: 14px;
+}
+.more svg.lucide {
+  width: 19px;
+}
+.cards.listView {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.listView .card {
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+}
+.listView .cover {
+  width: 167px;
+  height: 68px;
+}
+.listView .more {
+  bottom: 17px;
+}
+.empty {
+  padding: 50px;
+  text-align: center;
+  color: #aeb6c2;
+}
+main .motion {
+  --rail: clamp(205px, 17vw, 300px);
+  --props: clamp(247px, 19vw, 340px);
+}
+.motion .stack,
+.motion .inspector {
+  background: #1a1d22;
+}
+.scenes {
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 12px;
+  margin: 0 0 8px;
+}
+.scenes strong {
+  justify-content: space-between;
+  margin: 0 5px 4px 8px;
+}
+.scenes > button {
+  width: 100%;
+  justify-content: start;
+  color: #c7cfdd;
+  font-size: 12px;
+}
+.scenes button[aria-pressed="true"],
+.motion .stack .chosen {
+  background: #28436d;
+  color: white;
+}
+.scenes small {
+  margin-left: auto;
+}
+.editMode {
+  padding: 3px;
+  background: #111418;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.editMode button {
+  flex: 1;
+}
+.editMode button[aria-pressed="true"] {
+  background: #3267c4;
+}
+.motion .tools {
+  align-self: start;
+  justify-self: stretch;
+  margin: 0;
+  justify-content: center;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: #1b1e23;
+  padding: 5px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.motion .shapeMenu {
+  top: calc(100% + 9px);
+  bottom: auto;
+}
+.motion .stage {
+  padding: 64px 22px 49px;
+}
+.motion .stagebar {
+  inset: auto 10px 6px;
+}
+.motion .stagebar > * {
+  background: transparent;
+}
+.motion .spanbar {
+  opacity: 0.53;
+  top: 5px;
+  bottom: 5px;
+}
+.motion .track button {
+  background: #f0f4ff !important;
+  width: 8px;
+  height: 8px;
+}
+.motion .track button[aria-pressed="true"] {
+  background: #4e98ff !important;
+}
+main .layout.coding {
+  grid-template-rows: 1fr;
+  grid-template-columns: clamp(180px, 14vw, 242px) minmax(0, 1fr) clamp(
+      370px,
+      var(--pane, 41vw),
+      56vw
+    );
+}
+main .layout.coding.collapsed {
+  grid-template-columns: minmax(0, 1fr) clamp(370px, var(--pane, 41vw), 56vw);
+}
+.coding footer,
+.assembly .resizer {
+  display: none;
+}
+.coding .watch video,
+.coding .placeholder {
+  max-height: calc(100dvh - 435px);
+}
+main .cm-editor .cm-content,
+main .cm-editor .cm-line,
+main .cm-editor .cm-line span,
+main .cm-editor .cm-gutters,
+main pre {
+  font-family: "JetBrains Mono Variable", monospace !important;
+}
+main .layout.assembly {
+  grid-template-columns: clamp(295px, 27vw, 475px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) clamp(168px, 24vh, 270px);
+}
+main .layout.assembly:has(footer.compact) {
+  grid-template-rows: minmax(0, 1fr) 45px;
+}
+.exportShelf {
+  background: #191c21;
+  overflow: auto;
+}
+.exportShelf h2 {
+  font-size: 22px;
+  padding: 22px 22px 8px;
+}
+.exportShelf > p {
+  padding: 0 22px 20px;
+  line-height: 1.6;
+  color: #b1bac7;
+}
+.exportShelf .library {
+  padding: 18px;
+  max-height: none;
+}
+.assembly .right .settings {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 22px;
+}
+.assembly .settings .settingLabel {
+  grid-row: 1;
+  margin: 0;
+}
+.assembly .watch video,
+.assembly .placeholder {
+  max-height: calc(76dvh - 335px);
+}
+.assembly .right .watch {
+  padding: 10px 24px;
+}
+.assembly .right {
+  display: block;
+}
+@media (max-width: 1240px) {
+  main header nav button,
+  main header nav button[aria-pressed="true"] {
+    padding-inline: 12px;
+  }
+  header .save,
+  header .shortcuts {
+    display: none;
+  }
+  .motion .tools .kinAction {
+    padding-inline: 6px;
+  }
+  .motion .stage {
+    padding-top: 88px;
+  }
+  .cards {
+    gap: 10px;
+  }
+  .card small {
+    gap: 4px;
+  }
+  .card span {
+    padding-left: 10px;
+  }
+  .assembly .right .settings {
+    grid-template-columns: 1fr;
+  }
+  .assembly .settings .settingLabel {
+    grid-row: auto;
+  }
+}
+@media (max-width: 1060px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards.listView {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .switch button {
+    padding-inline: 8px;
+  }
+  header .project > button {
+    max-width: 15vw;
+  }
+}
+@media (max-width: 800px) {
+  .libraryPage {
+    grid-template-columns: 1fr;
+  }
+  .libraryPage aside {
+    display: none;
+  }
+  .bar,
+  .feature {
+    flex-wrap: wrap;
+  }
+  .feature .artButton {
+    width: 100%;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .libraryPage .bar label {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 1260px) {
+  main header .save {
+    display: flex;
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+.sceneFiles {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--border);
+  max-height: 26vh;
+  overflow: auto;
+  flex: none;
+}
+.sceneFiles button {
+  width: 100%;
+  justify-content: start;
+  color: #c2cbd8;
+  font-size: 12px;
+}
+.sceneFiles span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sceneFiles button[aria-pressed="true"] {
+  background: #2a4267;
+  color: #fff;
+}
+.outputFormat {
+  padding: 15px 20px;
+  border-top: 1px solid var(--border);
+}
+.outputFormat h4 {
+  margin: 0 0 8px;
+}
+.outputFormat div {
+  display: flex;
+  gap: 7px;
+}
+.outputFormat select {
+  flex: 1;
+  margin: 0 0 7px;
+  height: 32px;
+}
+.libraryPage .cover {
+  pointer-events: none;
+}
+.libraryPage .card small {
+  white-space: nowrap;
+}
+.statusbar {
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (max-height: 820px) {
+  .libraryPage article {
+    padding-top: 19px;
+  }
+  .libraryPage h1 {
+    margin-bottom: 12px;
+  }
+  .libraryPage h2 {
+    margin-top: 14px;
+  }
+  .filters {
+    margin-top: 16px;
+  }
+  .filters h2 {
+    margin: 0 6px 0 0;
+  }
+  .card .cover {
+    height: clamp(86px, 13vh, 128px);
+  }
+  .feature .artButton {
+    height: clamp(90px, 13vh, 120px);
+  }
+  .libraryPage aside {
+    padding-top: 13px;
+  }
+}
+
+.project > button > span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@media (max-width: 1140px) {
+  main header nav {
+    position: static;
+    transform: none;
+    margin-left: 10px;
+  }
+  main header {
+    gap: 3px;
+  }
+  main header nav button,
+  main header nav button[aria-pressed="true"] {
+    padding-inline: 9px;
+  }
+  main header .blue {
+    padding-inline: 10px;
+  }
+  .window button {
+    width: 36px;
+  }
+}

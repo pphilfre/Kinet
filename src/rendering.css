@@ -1,0 +1,161 @@
+main header .rendererSwitch {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  border-radius: 8px;
+  flex: none;
+}
+main header .rendererSwitch button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  letter-spacing: -0.15px;
+  padding: 7px 10px;
+  color: var(--muted);
+  border-radius: 5px;
+  white-space: nowrap;
+}
+main header .rendererSwitch button svg {
+  width: 14px;
+  height: 14px;
+}
+main header .rendererSwitch button small {
+  font-size: 10px;
+  color: inherit;
+}
+html main header .rendererSwitch button[aria-pressed="true"] {
+  color: #82ecad !important;
+  background: #194430 !important;
+}
+html main header .rendererSwitch button:last-child[aria-pressed="true"] {
+  color: #bfceff !important;
+  background: #243c67 !important;
+}
+html[data-theme="light"]
+  main
+  header
+  .rendererSwitch
+  button[aria-pressed="true"] {
+  color: #08582c !important;
+  background: #d0f2df !important;
+}
+html[data-theme="light"]
+  main
+  header
+  .rendererSwitch
+  button:last-child[aria-pressed="true"] {
+  color: #1c4487 !important;
+  background: #dce7ff !important;
+}
+dialog.pluginWindow .runtimeActive {
+  color: var(--green);
+  font-weight: 600;
+}
+main .layout.coding {
+  grid-template-rows: minmax(0, 1fr);
+}
+.designControls {
+  overflow: auto;
+  min-height: 0;
+  padding: 16px;
+  scrollbar-width: thin;
+}
+.designControls h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.designControls p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 6px 0 16px;
+}
+.designControls details {
+  border-top: 1px solid var(--border);
+  padding: 6px 0 10px;
+}
+main .designControls summary {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.designControls label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.designControls input {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--raised);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: 12px var(--mono);
+}
+.designControls input:focus {
+  outline: 1px solid #16a34a;
+}
+@media (max-width: 1620px) {
+  main header .save {
+    display: none;
+  }
+}
+@media (max-width: 1460px) {
+  main header .shortcuts,
+  main header .rendererSwitch button :is(svg, small) {
+    display: none;
+  }
+  main header .rendererSwitch button {
+    padding-inline: 7px;
+  }
+  main header nav[aria-label="Workspace"] {
+    position: static;
+    transform: none;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 1050px) {
+  main header .project > button {
+    max-width: 120px;
+  }
+  main header nav[data-index] button {
+    padding-inline: 6px;
+  }
+}
+main .designControls summary {
+  text-transform: capitalize;
+}
+main .panelHead .stalePreview {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 1600px) {
+  main header:has(.window) nav[aria-label="Workspace"] {
+    position: static;
+    transform: none;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 1120px) {
+  main header .project > button {
+    max-width: 105px;
+  }
+  main header nav[data-index] button {
+    padding-inline: 5px;
+  }
+  main .panelHead .stalePreview {
+    display: none;
+  }
+}

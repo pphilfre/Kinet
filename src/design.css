@@ -1,0 +1,989 @@
+main {
+  --blue: #148441;
+  --accent: #31bb65;
+  --edit: #16a34a;
+}
+html[data-theme="light"] :is(main, dialog, .popup) {
+  --bg: #f3f3f4;
+  --base: #f5f5f6;
+  --panel: #fafafa;
+  --raised: #ededee;
+  --text: #18191b;
+  --muted: #616367;
+  --border: #d7d7da;
+  --ink: #27282b;
+  --accent: #10813c;
+  --blue: #10813c;
+}
+main .logo path:first-child {
+  fill: #20b456;
+}
+main .logo path + path {
+  fill: #078538;
+}
+main header nav svg,
+main .panelSwitch {
+  display: none;
+}
+main header nav button {
+  min-width: clamp(70px, 8vw, 147px);
+}
+main header nav button,
+main .motion button {
+  border-radius: 4px;
+}
+html main header nav button[aria-pressed="true"],
+html main .motion :is(.transport, .editMode) button[aria-pressed="true"] {
+  background: var(--raised) !important;
+  color: inherit !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 -3px #16a34a !important;
+  font-weight: 600;
+}
+html[data-theme="light"]
+  main
+  :is(
+    button.blue:not(.armed),
+    .primary,
+    .accept,
+    .assembly footer > .line > button:last-child
+  ) {
+  background: #128440 !important;
+  color: white !important;
+  border-color: #128440 !important;
+}
+html[data-theme="light"]
+  main
+  :is(
+    .chosen,
+    .chosen > button,
+    .file.selected,
+    .scenes button[aria-pressed="true"],
+    .railNav button[aria-pressed="true"],
+    .libraryPage aside button[aria-pressed="true"],
+    .prefGrid aside button[aria-pressed="true"],
+    button:enabled:hover,
+    .tools button.isCurrent
+  ) {
+  background: #dceede !important;
+  color: #13341e !important;
+}
+main .motion {
+  --nav: 70px;
+  --rail: clamp(236px, 18vw, 294px);
+  --props: clamp(264px, 22vw, 360px);
+  --edit: #16a34a;
+}
+main .motion .stack {
+  margin-left: var(--nav);
+  padding: 9px;
+  gap: 2px;
+}
+.railNav {
+  grid-area: 1/1;
+  width: var(--nav);
+  border-right: 1px solid var(--border);
+  padding: 14px 5px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+main .railNav button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 54px;
+  gap: 5px;
+  margin-bottom: 7px;
+  font-size: 11px;
+}
+.railNav svg {
+  width: 18px;
+  height: 18px;
+}
+.railNav button[aria-pressed="true"] {
+  background: #28533b;
+}
+.divider {
+  grid-row: 1;
+  width: 7px;
+  cursor: ew-resize;
+  z-index: 9;
+  touch-action: none;
+}
+.divider.left {
+  grid-column: 1;
+  justify-self: end;
+  transform: translateX(3px);
+}
+.divider.right {
+  grid-column: -2;
+  transform: translateX(-3px);
+}
+.divider:hover {
+  background: #16a34a55;
+}
+main .motion.foldleft {
+  --rail: var(--nav) !important;
+}
+main .motion.foldright {
+  --props: 5px !important;
+}
+.foldleft .stack,
+.foldright .inspector {
+  visibility: hidden;
+}
+main .motion .tools {
+  border-radius: 5px;
+  box-shadow: 0 1px 4px #0001;
+  margin-bottom: 6px;
+  padding: 3px;
+}
+main .motion .editMode {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+}
+main .editMode button {
+  flex: 1;
+  height: 34px;
+}
+main .motion .tracks > div {
+  height: 26px;
+  border-color: var(--border);
+}
+main .motion .tracks .spanbar {
+  height: 11px;
+  top: calc(50% - 5px);
+  opacity: 0.62;
+  border-radius: 2px;
+}
+main .motion :is(.track, .ruler) > i {
+  background: #109747;
+}
+main .motion .ruler i:before {
+  border-top-color: #109747;
+}
+main .motion .transport {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.transport > button {
+  white-space: nowrap;
+  height: 34px;
+}
+.easingGraph {
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: flex;
+  overflow: auto;
+  gap: 12px;
+  padding: 8px 22px;
+}
+.easingGraph > div {
+  min-width: 140px;
+  display: grid;
+  grid-template-rows: 24px minmax(38px, 1fr) 25px;
+}
+.easingGraph svg {
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  background: var(--raised);
+}
+.easingGraph ~ .keyWindow {
+  display: none;
+}
+main input {
+  accent-color: #16a34a;
+}
+main .motion .mathFields .param {
+  display: grid;
+  grid-template-columns: 20px 68px minmax(50px, 1fr);
+  gap: 8px;
+}
+main .param input {
+  width: 100%;
+  min-width: 0;
+}
+.plugins {
+  width: min(540px, 95vw);
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--border);
+  padding: 22px;
+}
+.plugins input,
+.plugins pre {
+  width: 100%;
+  padding: 9px;
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 32vh;
+}
+@media (min-width: 1200px) {
+  main header nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+}
+@media (max-width: 1100px) {
+  main .motion {
+    --rail: 222px;
+    --nav: 56px;
+    --props: 230px;
+  }
+  main .railNav button {
+    font-size: 10px;
+    padding: 0;
+  }
+}
+@media (max-width: 950px) {
+  .withCode .railNav,
+  .withCode .divider.left {
+    display: none;
+  }
+  main .motion .stack {
+    margin-left: 0;
+  }
+  main .motion:not(.withCode) .stack {
+    margin-left: var(--nav);
+  }
+  main header nav button {
+    min-width: 0;
+  }
+}
+@media (max-width: 800px) {
+  .motion .railNav,
+  .divider.left {
+    display: none;
+  }
+  main .motion:not(.withCode) .stack {
+    margin: 0;
+  }
+}
+main .motion .transport > button[aria-pressed] {
+  order: -3;
+}
+main .motion .transport > button[title] {
+  order: -2;
+}
+main .motion .transport .timeReadout {
+  margin-left: 10px;
+}
+main .motion .transport .timeReadout output {
+  font-variant-numeric: tabular-nums;
+}
+main .motion .comparison {
+  width: 90vw;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.comparison > div {
+  display: flex;
+  gap: 12px;
+}
+.comparison figure {
+  margin: 10px 0;
+  width: 50%;
+}
+.comparison svg {
+  width: 100%;
+}
+main .motion summary {
+  padding: 9px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+main .motion .inspector input[type="checkbox"] {
+  accent-color: #16a34a;
+}
+main .motion .mathFields details {
+  grid-column: 1/-1;
+}
+main .motion .mathFields details label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+}
+html[data-theme="light"]
+  main
+  .motion
+  .inspector
+  :is(input:not([type="color"], [type="range"]), select) {
+  background: white;
+  border-radius: 4px;
+}
+html[data-theme="light"] main .motion .stage:not(.dotted) {
+  background: #f1f1f2;
+}
+html[data-theme="light"] main .motion .stage.dotted {
+  background-color: #f1f1f2;
+}
+@media (max-width: 1500px) {
+  main .motion .timeline .transport {
+    padding-right: 0;
+    grid-column: 1;
+    overflow-x: auto;
+  }
+  main .motion .timeline .keyTools {
+    grid-column: 2;
+    background: var(--panel);
+  }
+  main .motion .transport .playGroup {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+    margin: auto;
+  }
+  main .motion .transport .keyJump {
+    margin-right: 0;
+  }
+  main .motion .transport output {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  main .motion .transport .playGroup {
+    order: -2;
+  }
+  main .motion .transport .timeReadout {
+    order: 1;
+  }
+  main .motion .keyTools .keyActions {
+    display: none;
+  }
+}
+main .motion .parameterRow > button {
+  padding-left: 46px;
+  font-variant-numeric: tabular-nums;
+}
+main .motion .parameterTrack button {
+  cursor: pointer;
+}
+main .motion .mathFields details input:not([type="checkbox"]) {
+  width: 48%;
+}
+main .motion .poseSection {
+  border-top: 1px solid var(--border);
+}
+/* Workspace navigation */
+main header nav[aria-label="Workspace"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  isolation: isolate;
+  gap: 0;
+  padding: 3px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+main header nav[data-index]::before {
+  content: "";
+  grid-area: 1/1;
+  z-index: -1;
+  background: var(--panel);
+  box-shadow:
+    0 1px 3px #0002,
+    inset 0 -2px #16a34a;
+  border-radius: 5px;
+  transition: transform 0.17s ease;
+}
+main header nav[data-index="1"]::before {
+  transform: translateX(100%);
+}
+main header nav[data-index="2"]::before {
+  transform: translateX(200%);
+}
+main header nav[data-index] button {
+  grid-row: 1;
+  color: var(--muted);
+  border: 0;
+}
+main header nav[data-index] button:first-child {
+  grid-column: 1;
+}
+html main header nav[data-index] button[aria-pressed="true"] {
+  box-shadow: none !important;
+  background: transparent !important;
+  color: inherit !important;
+}
+main .railNav {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 5px;
+}
+main .railNav button {
+  flex-shrink: 0;
+}
+main .railNav button:last-child {
+  margin-top: auto;
+}
+main
+  .motion
+  .stack
+  :is(
+    .components,
+    .assetList,
+    .components > div,
+    .components button,
+    .assetList button
+  ) {
+  background: transparent !important;
+  box-shadow: none;
+  border: none;
+}
+main .motion .stack :is(.components, .assetList) button:hover {
+  background: var(--raised) !important;
+}
+main .motion .components button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 12px;
+}
+main .motion .components strong,
+.assetList > strong {
+  display: block;
+  padding: 12px 3px 6px;
+}
+.browserTitle,
+.assetImport,
+.assetList button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.browserTitle {
+  justify-content: space-between;
+  padding: 1px 6px 9px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.assetImport {
+  font-size: 12px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.assetImport:hover {
+  background: var(--raised);
+}
+.assetList p,
+.assetList small {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 12px;
+}
+main .motion .assetList button {
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  justify-content: start;
+  gap: 10px;
+}
+.assetList button span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assetList button small {
+  display: block;
+}
+main .motion .kinField > div {
+  background: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 5px;
+  box-shadow: none !important;
+}
+html main .motion .kinField > div :is(div, input, span) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+main .motion .kinField > div:focus-within {
+  outline: 1px solid var(--accent);
+}
+main .motion .inspector input[type="range"] {
+  background: transparent !important;
+}
+main .coding .editor {
+  grid-template-rows: 40px minmax(0, 1fr) 30px;
+}
+main .coding .editor .code {
+  grid-row: 2;
+  min-height: 0;
+}
+main .coding .editor .statusbar {
+  grid-row: 3;
+}
+html[data-theme="light"] main .editor .cm-editor {
+  --syntax-keyword: #7b3297;
+  --syntax-string: #08743b;
+  --syntax-number: #ad480e;
+  --syntax-type: #155c9e;
+}
+html[data-theme="light"] main .editor .cm-editor .cm-activeLine {
+  background: #f2f7f3;
+}
+html[data-theme="light"] main .editor .cm-editor .cm-cursor {
+  border-color: #161616;
+}
+main .editor .cm-scroller {
+  font-family: "JetBrains Mono Variable", Consolas, monospace !important;
+  line-height: 1.6 !important;
+}
+main .layout details.library,
+main .outputFormat details {
+  border-top: 1px solid var(--border);
+  padding: 10px 12px;
+  flex: none;
+  max-height: none;
+}
+main .layout summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font-size: 13px;
+  font-weight: 560;
+}
+main .layout .files {
+  min-height: 0;
+}
+main .outputFormat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+main .outputFormat :is(select, input) {
+  padding: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: inherit;
+  border-radius: 4px;
+  min-width: 0;
+}
+main .outputFormat input {
+  margin-top: 5px;
+  width: 100%;
+}
+main .outputFormat h4,
+main .outputFormat p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+main .outputFormat p {
+  line-height: 1.5;
+  color: var(--muted);
+}
+main .outputFormat details {
+  padding: 8px 0;
+}
+main .outputFormat button {
+  width: 100%;
+  padding: 8px;
+  justify-content: start;
+}
+main .outputFormat button.exportNow {
+  background: #10813c !important;
+  justify-content: center;
+  color: #fff !important;
+}
+main .curveView {
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 16px;
+}
+.curveView ~ .keyWindow {
+  display: none;
+}
+.curveView section,
+.curveView label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.curveView label {
+  margin-left: auto;
+}
+.curveView > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  flex: 1;
+  min-height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.curveView > div svg {
+  position: absolute;
+  left: 60px;
+  width: calc(100% - 60px);
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(25% - 1px),
+    var(--border) calc(25% - 1px) 25%
+  );
+  cursor: crosshair;
+}
+.curveView select {
+  padding: 4px;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--border);
+}
+dialog:is(.pluginWindow, .tourWindow) {
+  --surface: #202225;
+  --ink: #f4f5f6;
+  --line: #404347;
+  --sub: #b7bec7;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 18px 70px #0003;
+  max-width: 94vw;
+  max-height: 92vh;
+  font:
+    13px "Inter Variable",
+    sans-serif;
+}
+html[data-theme="light"] dialog:is(.pluginWindow, .tourWindow) {
+  --surface: #fff;
+  --ink: #17181a;
+  --line: #dedfe0;
+  --sub: #565c60;
+}
+dialog:is(.pluginWindow, .tourWindow)::backdrop {
+  background: #15191d66;
+}
+dialog:is(.pluginWindow, .tourWindow) button,
+.pluginWindow input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+  cursor: pointer;
+}
+dialog:is(.pluginWindow, .tourWindow) button:is(:hover, [aria-pressed="true"]) {
+  background: #16a34a20;
+}
+dialog:is(.pluginWindow, .tourWindow) small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+dialog:is(.pluginWindow, .tourWindow) p {
+  line-height: 1.6;
+  color: var(--sub);
+  margin: 6px 0;
+}
+dialog.tourWindow {
+  width: 465px;
+  padding: 26px;
+}
+.tourWindow > div,
+.pluginWindow :is(header, nav, section > div) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tourWindow svg {
+  color: #16a34a;
+}
+.tourWindow h2 {
+  margin: 24px 0 10px;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+.tourWindow label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  margin: 18px 0 6px;
+  padding-top: 14px;
+  font-weight: 600;
+}
+.tourWindow input {
+  accent-color: #16a34a;
+}
+.tourWindow > div:last-child {
+  margin-top: 22px;
+}
+dialog.tourWindow button:last-child {
+  margin-left: auto;
+}
+dialog.tourWindow button.go {
+  background: #10813c;
+  color: white;
+  padding: 9px 20px;
+}
+.pluginWindow > :is(header, section, nav, pre) {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.pluginWindow header {
+  justify-content: space-between;
+}
+.pluginWindow h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.pluginWindow article {
+  flex: 1;
+  scrollbar-gutter: stable;
+  overflow: auto;
+  min-height: 80px;
+}
+.pluginWindow > section > div {
+  margin: 8px 0;
+}
+.pluginWindow nav input {
+  flex: 1;
+  min-width: 100px;
+  cursor: text;
+}
+.pluginWindow pre {
+  margin: 0;
+  max-height: 15vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.pluginWindow svg {
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  main header nav[data-index]::before {
+    transition: none;
+  }
+}
+main header nav[data-index]::before {
+  align-self: stretch;
+  height: auto;
+}
+main .curveView section select {
+  width: auto;
+  min-width: 104px;
+}
+main .curveView section span {
+  white-space: nowrap;
+}
+main .motion .components > div > button {
+  flex-direction: column;
+  gap: 5px;
+}
+main .outputFormat label,
+main .curveView label {
+  color: inherit;
+}
+main .coding .sceneFiles[open] {
+  display: block;
+}
+html[data-theme="light"]
+  main
+  :is(.outputFormat input, .outputFormat select, .pluginWindow input) {
+  background: #fff !important;
+}
+html[data-theme="light"] main .sceneFiles button[aria-pressed="true"] {
+  background: #dceede;
+  color: #154729;
+}
+html[data-theme="light"] main .tab.selected {
+  border-top-color: #16a34a;
+}
+main .outputFormat label select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+main .outputFormat :is(small, p) {
+  color: var(--muted);
+}
+main .curveView section {
+  flex-wrap: wrap;
+}
+main .motion .curveView ~ .keyTools .keyActions,
+main .motion .curveView ~ .keyTools .zoomScale {
+  display: none;
+}
+main .motion .curveView ~ .keyTools {
+  pointer-events: none;
+}
+main .motion .curveView ~ .keyTools button {
+  pointer-events: auto;
+}
+
+/* Keep the source editor and project tree usable at narrow widths. */
+main .motion.withCode .sourcePane {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+main .motion .sourcePane textarea.sceneSource {
+  max-height: none;
+  line-height: 1.65;
+  font-family: "JetBrains Mono Variable", monospace;
+}
+main .motion .sourcePane .codeTitle {
+  min-width: 0;
+  padding: 5px 8px;
+  gap: 6px;
+}
+main .sourcePane .codeTitle button {
+  flex: none;
+}
+main .coding .files {
+  overflow: auto;
+  flex: 1 1 auto;
+  padding: 6px;
+}
+main .coding .files.folded {
+  flex: none;
+}
+main .coding .files .file {
+  align-items: center;
+}
+main .coding .file > button {
+  min-width: 0;
+  padding-inline: 4px;
+}
+main .coding .file > button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+main .coding .file .actions {
+  position: static;
+  flex: none;
+  background: transparent;
+}
+main .coding .file.selected .actions {
+  display: flex;
+}
+main .coding .files .file:is(.selected, :hover, :focus-within) {
+  background: color-mix(in srgb, #22b573 19%, var(--panel)) !important;
+  color: #eefbf4;
+}
+html[data-theme="light"]
+  main
+  .coding
+  .files
+  .file:is(.selected, :hover, :focus-within) {
+  color: #124b35;
+}
+main
+  .coding
+  .files
+  .file:is(.selected, :hover, :focus-within)
+  :is(button, svg.lucide) {
+  color: inherit !important;
+}
+main .coding .file .actions button {
+  padding: 5px;
+  height: 26px;
+}
+main .coding .files .file .actions button:hover {
+  background: #80808035;
+}
+main .coding .files .file .actions button:last-child:hover {
+  background: #b72b3d;
+  color: white !important;
+}
+main .layout .exportShelf {
+  display: flex;
+  flex-direction: column;
+}
+main .exportShelf > h2 {
+  flex: none;
+}
+main .exportShelf > .outputFormat {
+  min-height: 0;
+  overflow: auto;
+}
+main :is(.assembly, .coding) .right:has(.output pre) .watch {
+  flex: 0 1 auto;
+  min-height: 170px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+main
+  :is(.assembly, .coding)
+  .right:has(.output pre)
+  .watch
+  > :is(video, .placeholder) {
+  min-height: 90px;
+  flex-shrink: 1;
+}
+main
+  :is(.assembly, .coding)
+  .right:has(.output pre)
+  .watch
+  > :not(video, .placeholder) {
+  flex-shrink: 0;
+}
+main .layout details.library {
+  margin-top: auto;
+  padding-block: 5px;
+}
+main .layout details.library[open] {
+  max-height: 36%;
+  overflow: auto;
+}
+main .layout details.library summary {
+  position: sticky;
+  top: -5px;
+  background: var(--panel);
+}
+main :is(.assembly, .coding) .right,
+main :is(.assembly, .coding) .right .output {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+main :is(.assembly, .coding) .right > * {
+  flex-shrink: 0;
+}
+main :is(.assembly, .coding) .right .output {
+  flex: 1 0 auto;
+}
+main .layout .output pre {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+main :is(.assembly, .coding) .output pre {
+  flex: 1 0 100px;
+  height: 100px;
+  max-height: none;
+  margin: 0;
+}
+.pluginWindow article code {
+  display: block;
+  margin-top: 5px;
+}
