@@ -54,7 +54,12 @@ export function pluginScene(
       );
     return l;
   });
-  const overlay = readOverlay(source, layout)?.board;
+  const stored = readOverlay(source, layout);
+  const overlay = stored?.board;
+  if (stored)
+    controls = controls.filter(
+      (c) => c.span[0] < stored.from || c.span[0] >= stored.to,
+    );
   const timing = controls.filter(
     (c) => /^(play|wait)( |$)/i.test(c.group) && /time|duration/i.test(c.name),
   );

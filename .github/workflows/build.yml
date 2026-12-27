@@ -13,6 +13,7 @@ jobs:
           cache: npm
       - uses: astral-sh/setup-uv@v6
       - run: npm ci
+      - run: python -m venv .venv
       - run: npm test
       - run: npm run build
       - run: ./runtime.ps1

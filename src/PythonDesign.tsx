@@ -81,7 +81,25 @@ export function PluginFields({
             <label key={p.name + i}>
               <span>{p.name}</span>
               <input
-                key={String(p.value)}
+                ref={(input) => {
+                  if (input && document.activeElement !== input)
+                    input.value = p.insertDuration ? "" : String(p.value);
+                }}
+                onFocus={(e) => {
+                  e.currentTarget.dataset.initial = e.currentTarget.value;
+                }}
+                onChange={(e) => {
+                  const input = e.currentTarget;
+                  if (
+                    !p.insertDuration &&
+                    input.value &&
+                    input.validity.valid &&
+                    (typeof p.value === "string" ||
+                      Math.abs(+input.value) <= 1e7) &&
+                    input.value !== String(p.value)
+                  )
+                    change(p, input.value);
+                }}
                 type={typeof p.value === "string" ? "color" : "number"}
                 step="any"
                 min={p.name === "Run time (s)" ? 0.001 : undefined}
@@ -91,9 +109,8 @@ export function PluginFields({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") e.currentTarget.blur();
                   if (e.key === "Escape") {
-                    e.currentTarget.value = p.insertDuration
-                      ? ""
-                      : String(p.value);
+                    e.currentTarget.value =
+                      e.currentTarget.dataset.initial ?? "";
                     e.currentTarget.blur();
                   }
                 }}

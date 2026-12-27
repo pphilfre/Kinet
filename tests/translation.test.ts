@@ -492,3 +492,41 @@ class Diagram(Scene):
     source,
   );
 });
+
+import { readOverlay, saveOverlay } from "../src/pluginOverlay";
+test("chess overlay survives reinspection, edits and removal", () => {
+  const source = `from manim import *
+from manim_chessrender import ChessBoard
+class Example(Scene):
+    def construct(self):
+        board = ChessBoard()
+        board.initialize_board()
+        self.add(board)
+        self.wait(2)
+`;
+  function state(source: string) {
+    const p = inspect(source).plan;
+    return { source, layout: p.layout!, controls: p.controls! };
+  }
+  const board = {
+    bg: "#000000",
+    end: 120,
+    layers: [layer("Circle", "#70e4d1")],
+  };
+  const saved = saveOverlay(state(source), board);
+  const reopened = state(saved.source);
+  assert.deepEqual(readOverlay(reopened.source, reopened.layout)?.board, board);
+  assert.equal(saveOverlay(reopened, board).source, saved.source);
+  assert.equal(saveOverlay(reopened, { ...board, layers: [] }).source, source);
+  assert.throws(
+    () =>
+      saveOverlay(
+        {
+          ...reopened,
+          source: saved.source.replace("draw(group, 0)", "draw(group, 1)"),
+        },
+        board,
+      ),
+    /edited/,
+  );
+});

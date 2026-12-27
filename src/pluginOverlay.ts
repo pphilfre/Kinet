@@ -29,7 +29,11 @@ export function readOverlay(source: string, layout: PluginLayout) {
     const board: Board = JSON.parse(
       source.slice(end + start.length + marker.length).split("\n", 1)[0],
     );
-    if (validBoard(board)) return { board };
+    if (validBoard(board)) {
+      const close = start + "# End overlay drawing";
+      const stop = source.indexOf(close, end + start.length);
+      return { board, from: end, to: stop < 0 ? end : stop + close.length };
+    }
   } catch {
     /* Leave manually edited source intact. */
   }

@@ -11,7 +11,7 @@ Under **Installed**, use the power button to disable or enable a managed plugin 
 
 ### Designing a Python plugin scene
 
-Select the file and scene in Code, then open **Design**. Kinet reads numeric and hex color literals in the Python scene and groups the available controls by constructor or function. Press Enter or leave a field to update the source. Escape cancels the change. Use **Run preview** to render or enable **Live** for automatic previews. A previous render may stay visible until the new one is ready.
+Select the file and scene in Code, then open **Design**. Kinet reads numeric and hex color literals in the Python scene and groups the available controls by constructor or function. Changes to existing values update the source as you type. Press Escape to restore the starting value. Press Enter to commit an optional duration. Use **Run preview** to render or enable **Live** for automatic previews. A previous render may stay visible until the new one is ready.
 
 For ManimML, expand the network or layer names to change spacing, map counts, filter sizes or node counts. **Play → Run time (s)** overrides the duration of the entire animation. Leave it on Auto to use the plugin timing. This view edits Python arguments directly. In Design, select plugin objects in **Objects** or on the artboard. Design captures named objects automatically using the selected renderer. If you require confirmation before running Python, use **Render objects** to approve capture. Turn **Motion paths** on to record changes at the playhead or off to adjust every pose. Add shapes and text with the toolbar. Kinet stores these layers in the scene and uses the existing animation clock.
 

@@ -361,7 +361,7 @@ function Studio({
           change: (param, value) => {
             const { source, nextControls } = changeControl(
               file.source,
-              controls,
+              linkedPlugin.controls,
               param,
               value,
             );
